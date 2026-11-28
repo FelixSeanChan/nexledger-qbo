@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect or reconnect | NexLedger Accounting</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav aria-label="NexLedger Accounting">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="connect.html" aria-current="page">Connect</a></li>
+      <li><a href="disconnect.html">Disconnect</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="eula.html">Terms</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Connect or reconnect</h1>
+<p>Run the wrapper on the owner’s private machine, preferably the owner’s Mac. A QuickBooks Online company admin must authorize the single <code>com.intuit.quickbooks.accounting</code> scope for AFA Business Solutions Pte. Ltd. Reports are read locally. The scope also allows explicitly confirmed create and update of JournalEntry, Invoice, Bill, Payment, Customer, Vendor and Account records.</p>
+<p>Writes default to a dry-run preview. Sending requires <code>--confirm</code> and <code>--confirm-hash</code> with the reviewed 32-character hexadecimal prefix or the full 64-character digest. Production writes also require <code>--allow-production</code>, <code>--allow-write-production</code>, production credentials and a valid production token. The wrapper appends events to a local hash-chained audit log. It detects edits, but someone with full access to the log, checkpoint and key can rewrite the entire chain. A copy of the head hash kept separately in a trusted location lets the owner detect that rewrite. It performs no automatic, bulk or unattended writes. Supported deletes, voids and updates that deactivate records or clear line items also require <code>--allow-destructive</code> at preview and confirmation.</p>
+<ol>
+  <li>With the approved production credentials configured locally, set <code>QBO_REDIRECT_URI</code> to <code>https://felixseanchan.github.io/nexledger-qbo/callback/</code>. It must match the registered production URI exactly. If you use <code>--redirect-uri</code> instead, pass the same value to both commands.</li>
+  <li>From the wrapper directory on the machine that holds the private wrapper configuration, run
+    <pre><code>python3 qbo_ro.py auth-once start --env production --allow-production</code></pre>
+  </li>
+  <li>The company admin opens the printed authorization URL in a browser on their own trusted machine. This can be the same machine running the wrapper. Sign in to Intuit as a company admin, select AFA Business Solutions Pte. Ltd., and approve access.</li>
+  <li>Copy the full URL from the callback page. If the browser is on a different machine, open a trusted private terminal session to the wrapper machine from the browser machine. On the machine that ran start, run the command below. Paste the copied URL directly into the hidden stdin prompt and press Enter. Never pass the callback URL in a command-line flag or argument. Complete the flow within 15 minutes of starting and clear the clipboard after finishing.
+    <pre><code>python3 qbo_ro.py auth-once finish --env production --allow-production</code></pre>
+  </li>
+</ol>
+<p>To reconnect after expiry or revocation, repeat these steps with a fresh authorization URL. If replacing an existing token file, add <code>--replace</code> to the finish command. The wrapper saves the old file as a private backup.</p>
+  </main>
+  <footer>Contact <a href="mailto:felix@afa-sea.com">felix@afa-sea.com</a></footer>
+</body>
+</html>

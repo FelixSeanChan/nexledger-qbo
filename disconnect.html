@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disconnect | NexLedger Accounting</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav aria-label="NexLedger Accounting">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="connect.html">Connect</a></li>
+      <li><a href="disconnect.html" aria-current="page">Disconnect</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="eula.html">Terms</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Disconnect</h1>
+<p>Disconnecting revokes the single <code>com.intuit.quickbooks.accounting</code> grant for local report reads and for explicitly confirmed create and update of JournalEntry, Invoice, Bill, Payment, Customer, Vendor and Account records.</p>
+<p>Writes default to a dry-run preview. Sending requires <code>--confirm</code> and <code>--confirm-hash</code> with the reviewed 32-character hexadecimal prefix or the full 64-character digest. Production writes also require <code>--allow-production</code>, <code>--allow-write-production</code>, production credentials and a valid production token. The wrapper appends events to a local hash-chained audit log. It detects edits, but someone with full access to the log, checkpoint and key can rewrite the entire chain. A copy of the head hash kept separately in a trusted location lets the owner detect that rewrite. It performs no automatic, bulk or unattended writes. Supported deletes, voids and updates that deactivate records or clear line items also require <code>--allow-destructive</code> at preview and confirmation.</p>
+<ol>
+  <li>In QuickBooks Online, open <strong>Apps &gt; My apps</strong> or <strong>Integrations &gt; Manage integrations</strong>, depending on the menu shown for your company.</li>
+  <li>Find NexLedger Accounting, select <strong>Disconnect</strong> from its action menu and confirm. Use the admin account that manages the connection.</li>
+  <li>On the private machine, delete the configured production token file and any corresponding <code>.backup.*</code> and <code>.recovery</code> copies.</li>
+</ol>
+<p>Disconnecting leaves existing QuickBooks records and local files in place. Review exports, write previews and audit files under the applicable retention policy. To authorize the app again, follow the <a href="connect.html">reconnection steps</a>.</p>
+  </main>
+  <footer>Contact <a href="mailto:felix@afa-sea.com">felix@afa-sea.com</a></footer>
+</body>
+</html>

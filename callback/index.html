@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KVm1ruY3++1smEhDxR8T4cp55U35tGcb8Xg7sOhh83I='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>QuickBooks authorization | NexLedger Accounting</title>
+  <style>
+    body { max-width: 38rem; margin: 2rem auto; padding: 0 1rem; font: 100%/1.6 system-ui, sans-serif; color: #192b24; }
+    label, button { display: block; margin-top: .75rem; }
+    textarea { box-sizing: border-box; width: 100%; font: inherit; }
+    button { font: inherit; padding: .3rem .75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Complete QuickBooks authorization</h1>
+    <p>Copy the full URL and paste into <code>python3 qbo_ro.py auth-once finish --env production --allow-production</code> at its hidden stdin prompt. Use this URL once and clear the clipboard after finishing.</p>
+    <label for="callback-url">Full callback URL</label>
+    <textarea id="callback-url" rows="4" readonly spellcheck="false"></textarea>
+    <button id="copy" type="button" disabled>Copy URL</button>
+    <p id="status" role="status"></p>
+    <noscript>Copy the full URL from the browser address bar.</noscript>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const realmId = params.get("realmId");
+    const state = params.get("state");
+    const url = document.getElementById("callback-url");
+    const copy = document.getElementById("copy");
+    const status = document.getElementById("status");
+
+    url.value = window.location.href;
+    copy.disabled = false;
+    if (!code || !realmId || !state) {
+      status.textContent = "Authorization details are missing. Start again from the local tool.";
+    }
+
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(url.value);
+        status.textContent = "URL copied.";
+      } catch {
+        url.focus();
+        url.select();
+        status.textContent = "URL selected. Use your device’s copy command.";
+        return;
+      }
+      try {
+        history.replaceState(null, "", location.pathname);
+      } catch {
+        // The copied URL remains available if history cannot be updated.
+      }
+    });
+  </script>
+</body>
+</html>

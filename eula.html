@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>End-user licence and terms | NexLedger Accounting</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav aria-label="NexLedger Accounting">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="connect.html">Connect</a></li>
+      <li><a href="disconnect.html">Disconnect</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="eula.html" aria-current="page">Terms</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>End-user licence and terms</h1>
+<p>The owner (legal name pending confirmation) permits the authorized user to use NexLedger Accounting internally with the authorized QuickBooks Online company AFA Business Solutions Pte. Ltd. Use is limited to internal reporting, reconciliation and accounting record maintenance. Redistribution, resale and use for any other company are prohibited.</p>
+<p>The wrapper reads approved QuickBooks Online reports locally and supports explicit create and update of JournalEntry, Invoice, Bill, Payment, Customer, Vendor and Account records using the single <code>com.intuit.quickbooks.accounting</code> scope. Writes default to a dry-run preview. Sending requires <code>--confirm</code> and <code>--confirm-hash</code> with the reviewed 32-character hexadecimal prefix or the full 64-character digest. Production writes also require <code>--allow-production</code>, <code>--allow-write-production</code>, production credentials and a valid production token. The wrapper appends events to a local hash-chained audit log. It detects edits, but someone with full access to the log, checkpoint and key can rewrite the entire chain. A copy of the head hash kept separately in a trusted location lets the owner detect that rewrite. It performs no automatic, bulk or unattended writes. Supported deletes, voids and updates that deactivate records or clear line items also require <code>--allow-destructive</code> at preview and confirmation. The authorized user must safeguard credentials and review exports and proposed writes. Use of QuickBooks Online is subject to applicable Intuit terms.</p>
+<h2>Warranty and liability</h2>
+<p>The tool is provided as is and as available. To the extent permitted by law, the owner (licensor) disclaims implied warranties and excludes liability for indirect or consequential loss arising from use of the tool. These terms preserve rights and liabilities that applicable law prohibits excluding or limiting.</p>
+<h2>Termination and governing law</h2>
+<p>The owner (licensor) may end access at any time. To stop using the tool, revoke the connection in QuickBooks, delete local credentials and handle retained reports in accordance with the <a href="privacy.html">privacy policy</a> and applicable obligations. Governing law is pending confirmation by the owner.</p>
+  </main>
+  <footer>Contact <a href="mailto:felix@afa-sea.com">felix@afa-sea.com</a></footer>
+</body>
+</html>
