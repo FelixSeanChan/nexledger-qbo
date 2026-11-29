@@ -21,12 +21,16 @@
 <p>Disconnecting revokes the single <code>com.intuit.quickbooks.accounting</code> grant for local report reads and for explicitly confirmed create and update of JournalEntry, Invoice, Bill, Payment, Customer, Vendor and Account records.</p>
 <p>Writes default to a dry-run preview. Sending requires <code>--confirm</code> and <code>--confirm-hash</code> with the reviewed 32-character hexadecimal prefix or the full 64-character digest. Production writes also require <code>--allow-production</code>, <code>--allow-write-production</code>, production credentials and a valid production token. The wrapper appends events to a local hash-chained audit log. It detects edits, but someone with full access to the log, checkpoint and key can rewrite the entire chain. A copy of the head hash kept separately in a trusted location lets the owner detect that rewrite. It performs no automatic, bulk or unattended writes. Supported deletes, voids and updates that deactivate records or clear line items also require <code>--allow-destructive</code> at preview and confirmation.</p>
 <ol>
-  <li>In QuickBooks Online, open <strong>Apps &gt; My apps</strong> or <strong>Integrations &gt; Manage integrations</strong>, depending on the menu shown for your company.</li>
+  <li>In QuickBooks Online, open the menu shown for your company, either <strong>Apps &gt; My apps</strong> or <strong>Integrations &gt; Manage integrations</strong>.</li>
   <li>Find NexLedger Accounting, select <strong>Disconnect</strong> from its action menu and confirm. Use the admin account that manages the connection.</li>
-  <li>On the private machine, delete the configured production token file and any corresponding <code>.backup.*</code> and <code>.recovery</code> copies.</li>
+  <li>Through a terminal on the owner’s private cloud computer, delete the configured production token file and any corresponding <code>.backup.*</code> and <code>.recovery</code> copies.</li>
 </ol>
 <p>Disconnecting leaves existing QuickBooks records and local files in place. Review exports, write previews and audit files under the applicable retention policy. To authorize the app again, follow the <a href="connect.html">reconnection steps</a>.</p>
   </main>
-  <footer>Contact <a href="mailto:felix@afa-sea.com">felix@afa-sea.com</a></footer>
+  <footer>
+    <p>AFA Business Solutions Pte. Ltd. · UEN 201829851G · ACRA-registered in Singapore</p>
+    <p>60 Paya Lebar Road, #06-28 Paya Lebar Square, Singapore 409051</p>
+    <p>+65 6428 6079 · <a href="mailto:felix@afa-sea.com">felix@afa-sea.com</a></p>
+  </footer>
 </body>
 </html>

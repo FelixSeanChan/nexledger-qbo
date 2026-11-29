@@ -18,20 +18,24 @@
   </nav>
   <main>
     <h1>Connect or reconnect</h1>
-<p>Run the wrapper on the owner’s private machine, preferably the owner’s Mac. A QuickBooks Online company admin must authorize the single <code>com.intuit.quickbooks.accounting</code> scope for AFA Business Solutions Pte. Ltd. Reports are read locally. The scope also allows explicitly confirmed create and update of JournalEntry, Invoice, Bill, Payment, Customer, Vendor and Account records.</p>
+<p>Run the wrapper only through a terminal on the owner’s private cloud computer. A QuickBooks Online company admin for AFA Business Solutions Pte. Ltd. must authorize the single <code>com.intuit.quickbooks.accounting</code> scope. Reports are read locally. The scope also allows explicitly confirmed create and update of JournalEntry, Invoice, Bill, Payment, Customer, Vendor and Account records.</p>
 <p>Writes default to a dry-run preview. Sending requires <code>--confirm</code> and <code>--confirm-hash</code> with the reviewed 32-character hexadecimal prefix or the full 64-character digest. Production writes also require <code>--allow-production</code>, <code>--allow-write-production</code>, production credentials and a valid production token. The wrapper appends events to a local hash-chained audit log. It detects edits, but someone with full access to the log, checkpoint and key can rewrite the entire chain. A copy of the head hash kept separately in a trusted location lets the owner detect that rewrite. It performs no automatic, bulk or unattended writes. Supported deletes, voids and updates that deactivate records or clear line items also require <code>--allow-destructive</code> at preview and confirmation.</p>
 <ol>
   <li>With the approved production credentials configured locally, set <code>QBO_REDIRECT_URI</code> to <code>https://felixseanchan.github.io/nexledger-qbo/callback/</code>. It must match the registered production URI exactly. If you use <code>--redirect-uri</code> instead, pass the same value to both commands.</li>
-  <li>From the wrapper directory on the machine that holds the private wrapper configuration, run
+  <li>From the wrapper directory on the owner’s private cloud computer, run
     <pre><code>python3 qbo_ro.py auth-once start --env production --allow-production</code></pre>
   </li>
-  <li>The company admin opens the printed authorization URL in a browser on their own trusted machine. This can be the same machine running the wrapper. Sign in to Intuit as a company admin, select AFA Business Solutions Pte. Ltd., and approve access.</li>
-  <li>Copy the full URL from the callback page. If the browser is on a different machine, open a trusted private terminal session to the wrapper machine from the browser machine. On the machine that ran start, run the command below. Paste the copied URL directly into the hidden stdin prompt and press Enter. Never pass the callback URL in a command-line flag or argument. Complete the flow within 15 minutes of starting and clear the clipboard after finishing.
+  <li>The company admin opens the printed authorization URL in a browser on a separate trusted device. Sign in to Intuit as a company admin, select AFA Business Solutions Pte. Ltd., and approve access.</li>
+  <li>Copy the full URL from the callback page. From the browser device, open a trusted private terminal session to the same private cloud computer where you ran the start command. Run the command below in that session. Paste the copied URL directly into the hidden stdin prompt and press Enter. Never pass the callback URL in a command-line flag or argument. Complete the flow within 15 minutes of starting and clear the clipboard after finishing.
     <pre><code>python3 qbo_ro.py auth-once finish --env production --allow-production</code></pre>
   </li>
 </ol>
 <p>To reconnect after expiry or revocation, repeat these steps with a fresh authorization URL. If replacing an existing token file, add <code>--replace</code> to the finish command. The wrapper saves the old file as a private backup.</p>
   </main>
-  <footer>Contact <a href="mailto:felix@afa-sea.com">felix@afa-sea.com</a></footer>
+  <footer>
+    <p>AFA Business Solutions Pte. Ltd. · UEN 201829851G · ACRA-registered in Singapore</p>
+    <p>60 Paya Lebar Road, #06-28 Paya Lebar Square, Singapore 409051</p>
+    <p>+65 6428 6079 · <a href="mailto:felix@afa-sea.com">felix@afa-sea.com</a></p>
+  </footer>
 </body>
 </html>
