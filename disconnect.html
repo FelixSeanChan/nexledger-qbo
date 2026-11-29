@@ -18,14 +18,15 @@
   </nav>
   <main>
     <h1>Disconnect</h1>
-<p>Disconnecting revokes the single <code>com.intuit.quickbooks.accounting</code> grant for local report reads and for explicitly confirmed create and update of JournalEntry, Invoice, Bill, Payment, Customer, Vendor and Account records.</p>
-<p>Writes default to a dry-run preview. Sending requires <code>--confirm</code> and <code>--confirm-hash</code> with the reviewed 32-character hexadecimal prefix or the full 64-character digest. Production writes also require <code>--allow-production</code>, <code>--allow-write-production</code>, production credentials and a valid production token. The wrapper appends events to a local hash-chained audit log. It detects edits, but someone with full access to the log, checkpoint and key can rewrite the entire chain. A copy of the head hash kept separately in a trusted location lets the owner detect that rewrite. It performs no automatic, bulk or unattended writes. Supported deletes, voids and updates that deactivate records or clear line items also require <code>--allow-destructive</code> at preview and confirmation.</p>
-<ol>
-  <li>In QuickBooks Online, open the menu shown for your company, either <strong>Apps &gt; My apps</strong> or <strong>Integrations &gt; Manage integrations</strong>.</li>
-  <li>Find NexLedger Accounting, select <strong>Disconnect</strong> from its action menu and confirm. Use the admin account that manages the connection.</li>
-  <li>Through a terminal on the owner’s private cloud computer, delete the configured production token file and any corresponding <code>.backup.*</code> and <code>.recovery</code> copies.</li>
-</ol>
-<p>Disconnecting leaves existing QuickBooks records and local files in place. Review exports, write previews and audit files under the retention periods in the <a href="privacy.html">privacy policy</a>. The audit log is kept for 7 years after disconnecting. To authorize the app again, follow the <a href="connect.html">reconnection steps</a>.</p>
+<p>The owner disconnects manually from the wrapper directory on the private cloud computer. The wrapper does not revoke tokens automatically. Run this dry run to see the planned action and counts of token files and copies. It makes no network request or filesystem change.</p>
+<pre><code>python3 qbo_ro.py disconnect --env production --allow-production</code></pre>
+<p>To revoke the QuickBooks Online accounting grant and remove local token copies, run:</p>
+<pre><code>python3 qbo_ro.py disconnect --env production --allow-production --confirm-disconnect</code></pre>
+<p>The production command requires an existing production token file. The wrapper verifies the audit chain and records the attempt before sending the current refresh token to Intuit’s HTTPS revoke endpoint. Only an HTTP 200 response permits local deletion. A failed revocation leaves the token files in place. After success, the wrapper deletes the configured token file and matching regular <code>.backup.*</code> and <code>.recovery</code> files and records the outcome in the audit log. If writing the final audit entry fails after cleanup, the command reports an audit error and the deletion counts. A custom audit path requires <code>--allow-custom-audit-path</code>.</p>
+<p>If the company admin has already disconnected NexLedger Accounting inside QuickBooks Online, run the following to delete the same local files and audit the action without sending a revoke request:</p>
+<pre><code>python3 qbo_ro.py disconnect --env production --allow-production --confirm-disconnect --local-only</code></pre>
+<p>Disconnect leaves QuickBooks records, exports, write previews, audit request bodies, the audit log, checkpoint and keys in place. It does not stop other tools on the computer. The owner runs purge at least every 30 days for eligible exports, previews and request bodies older than 90 days. Eligible files can remain for up to 120 days (90 days plus up to 30 days between runs). Purge measures age by file modification time and skips files with more than one hard link. AFA keeps the audit log, checkpoint and audit key for 7 years under the retention periods in the <a href="privacy.html">privacy policy</a>.</p>
+<p>To reconnect, follow the <a href="connect.html">reconnection steps</a> and run <code>auth-once start</code> and <code>auth-once finish</code> with fresh company admin consent.</p>
   </main>
   <footer>
     <p>AFA Business Solutions Pte. Ltd. · UEN 201829851G · ACRA-registered in Singapore</p>
